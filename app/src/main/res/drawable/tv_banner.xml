@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android TV home-screen banner. TV launchers expect a 320x180 (xhdpi) asset; a vector keeps the
+  APK dependency-free and scales cleanly to the 4K launcher.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="VectorRaster"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <path
+        android:fillColor="#0D0D0D"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Scattered collage motif: three tilted frames, mirroring what the saver draws. -->
+    <group
+        android:pivotX="66"
+        android:pivotY="96"
+        android:rotation="-9">
+        <path
+            android:fillColor="#3DDC84"
+            android:pathData="M34,58h64v76h-64z" />
+        <path
+            android:fillColor="#0D0D0D"
+            android:pathData="M38,62h56v68h-56z" />
+    </group>
+    <group
+        android:pivotX="128"
+        android:pivotY="88"
+        android:rotation="6">
+        <path
+            android:fillColor="#8AB4F8"
+            android:pathData="M100,52h56v72h-56z" />
+        <path
+            android:fillColor="#0D0D0D"
+            android:pathData="M104,56h48v64h-48z" />
+    </group>
+    <group
+        android:pivotX="196"
+        android:pivotY="100"
+        android:rotation="-4">
+        <path
+            android:fillColor="#F28B82"
+            android:pathData="M166,66h60v68h-60z" />
+        <path
+            android:fillColor="#0D0D0D"
+            android:pathData="M170,70h52v60h-52z" />
+    </group>
+
+    <!-- Accent rule under the collage. -->
+    <path
+        android:fillColor="#3DDC84"
+        android:pathData="M34,150h252v3h-252z" />
+</vector>

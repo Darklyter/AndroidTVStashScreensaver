@@ -1,43 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Stash Screensaver</string>
+    <string name="settings_title">Stash Screensaver Settings</string>
+
+    <!-- Main activity -->
+    <string name="test_stash_connection">Test Stash Connection</string>
+    <string name="open_app_settings">Screensaver Settings</string>
+    <string name="open_screensaver_settings">TV Screen Saver Settings</string>
+    <string name="status_idle">Status: Idle</string>
+    <string name="status_testing">Status: Testing connection…</string>
+    <string name="status_format">Status: %1$s</string>
+    <string name="could_not_open_settings">Status: Could not open the system screen saver settings</string>
+
+    <!-- Sections -->
+    <string name="section_server">Server</string>
+    <string name="section_images">Images</string>
+    <string name="section_layout">Layout</string>
+    <string name="section_timing">Timing</string>
+    <string name="section_filters">Filters</string>
+    <string name="section_weighted_pool">Weighted Pool</string>
+    <string name="section_appearance">Appearance</string>
+
+    <!-- Server -->
     <string name="stash_server_address">Stash Server Address</string>
     <string name="stash_address_hint">e.g. 192.168.1.71</string>
+    <string name="stash_address_help">A scheme (http://), a trailing slash, or a pasted \":port\" are stripped automatically. Bare IPv6 literals are bracketed for you.</string>
     <string name="port">Port</string>
     <string name="port_hint">e.g. 9999</string>
-    <string name="splash_screen_gender">Splash Screen Gender</string>
-    <string name="female">Female</string>
-    <string name="male">Male</string>
+    <string name="api_key">API Key (optional)</string>
+    <string name="api_key_hint">Leave blank if your Stash server needs no authentication</string>
+    <string name="api_key_help">Sent as the ApiKey header on every GraphQL query and image download.</string>
+
+    <!-- Activation -->
+    <string name="section_activation">Activation</string>
+    <string name="activation_help">Google TV\'s screensaver picker only lists Google\'s own sources, so this app will never appear there. These controls select it directly instead. On a regular Android TV device you can ignore this and use Settings \u2192 Device Preferences \u2192 Screen saver as normal.</string>
+    <string name="set_as_screensaver">Set as Screensaver Now</string>
+    <string name="claim_on_boot">Re-apply after every reboot</string>
+    <string name="claim_on_boot_help">Google TV can reclaim the screensaver slot after a system update, or as soon as anyone picks a source in its own settings. This puts it back on each boot.</string>
+    <string name="screensaver_active">Active \u2014 Stash Screensaver is the current screensaver.</string>
+    <string name="screensaver_inactive">Not active. The current screensaver is: %1$s</string>
+    <string name="screensaver_needs_grant">Not active, and changing it needs a one-time permission grant from a computer:\n\n%1$s\n\nRun that once, then come back and press the button above.</string>
+    <string name="screensaver_none">(none set)</string>
+    <string name="screensaver_applied">Done \u2014 Stash Screensaver is now the active screensaver.</string>
+    <string name="screensaver_already">Stash Screensaver is already the active screensaver.</string>
+    <string name="screensaver_failed">Could not change the screensaver setting.</string>
+
+    <!-- Images -->
+    <string name="images_to_retrieve">Images to Retrieve per Batch</string>
+    <string name="default_retrieve_count">Default: 250</string>
     <string name="image_orientation">Image Orientation</string>
     <string name="portrait">Portrait</string>
     <string name="landscape">Landscape</string>
     <string name="both">Both</string>
+    <string name="portrait_percent">Portrait Share of the Pool (%)</string>
+    <string name="portrait_percent_help">Only used when the orientation is \"Both\": the batch is split into two parallel queries, this percent portrait and the rest landscape. Default: 50</string>
     <string name="target_resolution">Target Resolution</string>
     <string name="res_auto">Auto (System Detected)</string>
     <string name="res_high">High Quality (Native 4K/DPI Aware)</string>
     <string name="res_1080p">Force 1080p</string>
-    <string name="res_4k">Force 4K (3840x2160)</string>
-    <string name="background_color">Background Color</string>
-    <string name="black">Black</string>
-    <string name="grey">Grey</string>
-    <string name="white">White</string>
-    <string name="other">Other</string>
-    <string name="hex_color_hint">Hex color (e.g. #FF0000)</string>
+    <string name="res_4k">Force 4K (3840x2160) — default</string>
+
+    <!-- Layout -->
+    <string name="auto_fill">Fill the screen automatically</string>
+    <string name="auto_fill_help">On by default. Packs images at a baseline size until the target coverage is reached, so the image count is emergent and adapts to each picture\'s shape. Turn it off to keep a fixed number of images on screen instead.</string>
+    <string name="images_to_display">Images to Display at Once</string>
+    <string name="default_display_count">Default: 4. Only used when \"Fill the screen automatically\" is off.</string>
+    <string name="target_coverage">Target Screen Coverage (%)</string>
+    <string name="target_coverage_help">How much of the screen the collage aims to cover. Default: 75</string>
+    <string name="scale_variance">Scale Variance (%)</string>
+    <string name="scale_variance_help">Random per-image size jitter around the baseline, ±this percent. Default: 20</string>
+
+    <!-- Timing -->
+    <string name="refresh_delay">Refresh Delay (seconds)</string>
+    <string name="default_refresh_delay">Default: 30</string>
+    <string name="delay_variance">Delay Variance (%)</string>
+    <string name="delay_variance_help">Each image also gets its own persistent tempo (0.6–1.5× the base delay) on top of this per-cycle jitter, so transitions never fall into lockstep. Default: 20</string>
+    <string name="ken_burns">Ken Burns drift (slow zoom while displayed)</string>
+
+    <!-- Filters -->
     <string name="included_tags">Included Tags</string>
     <string name="excluded_tags">Excluded Tags</string>
     <string name="tag_ids_hint">The numeric Stash tag IDs, separated by commas</string>
     <string name="included_studio_ids">Included Studio IDs</string>
     <string name="studio_ids_hint">The numeric Stash studio IDs, separated by commas</string>
     <string name="include_child_studios">Include Child Studios</string>
-    <string name="images_to_retrieve">Images to Retrieve</string>
-    <string name="default_retrieve_count">Default: 250</string>
-    <string name="images_to_display">Images to Display at Once</string>
-    <string name="default_display_count">Default: 4</string>
-    <string name="refresh_delay">Refresh Delay (seconds)</string>
-    <string name="default_refresh_delay">Default: 30</string>
-    <string name="delay_variance">Delay Variance (%)</string>
-    <string name="default_delay_variance">Default: 20</string>
+    <string name="use_gallery_metadata">Tags and performers live on galleries, not images</string>
+    <string name="use_gallery_metadata_help">Most Stash libraries attach metadata to the gallery rather than each image. Leave this on unless your images carry their own performers — it decides whether a weighted Performer row filters at gallery or image level.</string>
+
+    <!-- Weighted pool -->
+    <string name="weighted_pool_help" formatted="false">Bias the pool toward specific Tags, Performers, or Studios. Each row runs its own random sub-query for roughly that percent of the batch; the remainder is topped up with a general query. Weights are independent, may total more than 100%, and may overlap, so the realized mix is approximate.</string>
+    <string name="add_criterion">Add Criterion</string>
+    <string name="remove">Remove</string>
+    <string name="criterion_id_hint">ID</string>
+    <string name="criterion_weight_hint">Weight %</string>
+    <string name="criterion_type_tag">Tag</string>
+    <string name="criterion_type_performer">Performer</string>
+    <string name="criterion_type_studio">Studio</string>
+    <string name="no_criteria">No weighted criteria — the pool uses the filters above only.</string>
+
+    <!-- Appearance -->
+    <string name="background_color">Background Color</string>
+    <string name="black">Black</string>
+    <string name="grey">Grey</string>
+    <string name="white">White</string>
+    <string name="other">Other</string>
+    <string name="hex_color_hint">Hex color (e.g. #FF0000)</string>
+    <string name="splash_screen_gender">Splash Screen Image</string>
+    <string name="female">Female</string>
+    <string name="male">Male</string>
+
+    <!-- Actions -->
     <string name="save_settings">Save Settings</string>
-    <string name="test_stash_connection">Test Stash Connection</string>
-    <string name="open_screensaver_settings">Open Screensaver Settings</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Screensaver runtime -->
+    <string name="status_retrieving">Retrieving Images…</string>
+    <string name="status_loading">Loading images, please wait</string>
+    <string name="status_unreachable">Stash server unreachable (%1$s) — retrying in %2$d s…</string>
+    <string name="status_no_images">No images matched your filters</string>
 </resources>

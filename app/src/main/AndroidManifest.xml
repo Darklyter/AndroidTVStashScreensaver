@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!--
+      Privileged, so it can never be requested at runtime and is simply absent unless granted once
+      over adb:  adb shell pm grant com.stash.screensaver android.permission.WRITE_SECURE_SETTINGS
+      It is declared because Google TV's screensaver picker never lists third-party dreams, so
+      writing the screensaver_components secure setting is the only way to select this one there.
+      Everything that uses it degrades cleanly when the grant is absent.
+    -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Leanback is optional so the APK also installs on phones/tablets for configuration. -->
     <uses-feature
         android:name="android.software.leanback"
         android:required="false" />
@@ -11,17 +26,24 @@
         android:required="false" />
 
     <application
-        android:banner="@drawable/ic_launcher"
+        android:allowBackup="true"
+        android:appCategory="image"
+        android:banner="@drawable/tv_banner"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@drawable/ic_launcher"
+        android:isGame="false"
         android:label="@string/app_name"
+        android:largeHeap="true"
         android:logo="@drawable/ic_launcher"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        android:supportsRtl="true"
+        android:theme="@style/Theme.StashScreensaver.Dream"
+        tools:targetApi="33">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.AppCompat.NoActionBar">
+            android:theme="@style/Theme.StashScreensaver">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -29,15 +51,24 @@
             </intent-filter>
         </activity>
 
+        <!--
+          Exported (no intent filter) because the system Screen saver settings screen launches it
+          by component name via the android:settingsActivity attribute in res/xml/screensaver.xml.
+        -->
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
-            android:label="Stash Screensaver Settings"
-            android:theme="@style/Theme.AppCompat.NoActionBar">
+            android:label="@string/settings_title"
+            android:theme="@style/Theme.StashScreensaver" />
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
-        </activity>
+        </receiver>
 
         <service
             android:name=".ScreensaverService"

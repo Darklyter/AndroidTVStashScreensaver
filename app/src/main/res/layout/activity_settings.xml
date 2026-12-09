@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212"
     android:padding="32dp">
 
     <LinearLayout
@@ -10,327 +10,448 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- ==================== Server ==================== -->
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Stash Server Address"
-            android:textColor="#FFFFFF" />
+            style="@style/SettingsSection"
+            android:layout_marginTop="0dp"
+            android:text="@string/section_server" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/stash_server_address" />
 
         <EditText
             android:id="@+id/et_stash_address"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="e.g. 192.168.1.71"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
+            style="@style/SettingsInput"
+            android:hint="@string/stash_address_hint"
+            android:importantForAutofill="no"
+            android:inputType="textUri" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Port"
-            android:textColor="#FFFFFF" />
+            style="@style/SettingsHelp"
+            android:text="@string/stash_address_help" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/port" />
 
         <EditText
             android:id="@+id/et_stash_port"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="e.g. 9999"
-            android:inputType="number"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
+            style="@style/SettingsInput"
+            android:hint="@string/port_hint"
+            android:importantForAutofill="no"
+            android:inputType="number" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Splash Screen Gender"
-            android:textColor="#FFFFFF" />
+            style="@style/SettingsLabel"
+            android:text="@string/api_key" />
 
-        <RadioGroup
-            android:id="@+id/rg_gender"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="8dp">
-
-            <RadioButton
-                android:id="@+id/rb_female"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Female"
-                android:textColor="#FFFFFF" />
-
-            <RadioButton
-                android:id="@+id/rb_male"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:text="Male"
-                android:textColor="#FFFFFF" />
-        </RadioGroup>
+        <EditText
+            android:id="@+id/et_api_key"
+            style="@style/SettingsInput"
+            android:hint="@string/api_key_hint"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions" />
 
         <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/api_key_help" />
+
+        <Button
+            android:id="@+id/btn_test_connection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Image Orientation"
-            android:textColor="#FFFFFF" />
+            android:layout_marginTop="12dp"
+            android:text="@string/test_stash_connection" />
+
+        <TextView
+            android:id="@+id/tv_test_result"
+            style="@style/SettingsHelp"
+            android:layout_marginTop="8dp"
+            android:text="" />
+
+        <!-- ==================== Activation ==================== -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_activation" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/activation_help" />
+
+        <TextView
+            android:id="@+id/tv_activation_status"
+            style="@style/SettingsHelp"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/text_primary" />
+
+        <Button
+            android:id="@+id/btn_set_screensaver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/set_as_screensaver" />
+
+        <CheckBox
+            android:id="@+id/cb_claim_screensaver"
+            style="@style/SettingsCheck"
+            android:text="@string/claim_on_boot" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/claim_on_boot_help" />
+
+        <!-- ==================== Images ==================== -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_images" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/images_to_retrieve" />
+
+        <EditText
+            android:id="@+id/et_retrieve_count"
+            style="@style/SettingsInput"
+            android:hint="@string/default_retrieve_count"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/image_orientation" />
 
         <RadioGroup
             android:id="@+id/rg_orientation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
             <RadioButton
                 android:id="@+id/rb_portrait"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Portrait"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/portrait" />
 
             <RadioButton
                 android:id="@+id/rb_landscape"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="Landscape"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/landscape" />
 
             <RadioButton
                 android:id="@+id/rb_both"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="Both"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/both" />
         </RadioGroup>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Target Resolution"
-            android:textColor="#FFFFFF" />
+            style="@style/SettingsLabel"
+            android:text="@string/portrait_percent" />
+
+        <EditText
+            android:id="@+id/et_portrait_percent"
+            style="@style/SettingsInput"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/portrait_percent_help" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/target_resolution" />
 
         <RadioGroup
             android:id="@+id/rg_resolution"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="8dp"
+            android:orientation="vertical">
 
             <RadioButton
                 android:id="@+id/rb_res_auto"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Auto (System Detected)"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/res_auto" />
 
             <RadioButton
                 android:id="@+id/rb_res_high"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="High Quality (Native 4K/DPI Aware)"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/res_high" />
 
             <RadioButton
                 android:id="@+id/rb_res_1080p"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Force 1080p"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/res_1080p" />
 
             <RadioButton
                 android:id="@+id/rb_res_4k"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Force 4K (3840x2160)"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/res_4k" />
         </RadioGroup>
 
+        <!-- ==================== Layout ==================== -->
         <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_layout" />
+
+        <CheckBox
+            android:id="@+id/cb_auto_fill"
+            style="@style/SettingsCheck"
+            android:text="@string/auto_fill" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/auto_fill_help" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/images_to_display" />
+
+        <EditText
+            android:id="@+id/et_display_count"
+            style="@style/SettingsInput"
+            android:hint="@string/default_display_count"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/target_coverage" />
+
+        <EditText
+            android:id="@+id/et_target_coverage"
+            style="@style/SettingsInput"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/target_coverage_help" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/scale_variance" />
+
+        <EditText
+            android:id="@+id/et_scale_variance"
+            style="@style/SettingsInput"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/scale_variance_help" />
+
+        <!-- ==================== Timing ==================== -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_timing" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/refresh_delay" />
+
+        <EditText
+            android:id="@+id/et_refresh_delay"
+            style="@style/SettingsInput"
+            android:hint="@string/default_refresh_delay"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/delay_variance" />
+
+        <EditText
+            android:id="@+id/et_delay_variance"
+            style="@style/SettingsInput"
+            android:importantForAutofill="no"
+            android:inputType="number" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/delay_variance_help" />
+
+        <CheckBox
+            android:id="@+id/cb_ken_burns"
+            style="@style/SettingsCheck"
+            android:text="@string/ken_burns" />
+
+        <!-- ==================== Filters ==================== -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_filters" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/included_tags" />
+
+        <EditText
+            android:id="@+id/et_included_tags"
+            style="@style/SettingsInput"
+            android:hint="@string/tag_ids_hint"
+            android:importantForAutofill="no"
+            android:inputType="text" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/excluded_tags" />
+
+        <EditText
+            android:id="@+id/et_excluded_tags"
+            style="@style/SettingsInput"
+            android:hint="@string/tag_ids_hint"
+            android:importantForAutofill="no"
+            android:inputType="text" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/included_studio_ids" />
+
+        <EditText
+            android:id="@+id/et_included_studios"
+            style="@style/SettingsInput"
+            android:hint="@string/studio_ids_hint"
+            android:importantForAutofill="no"
+            android:inputType="text" />
+
+        <CheckBox
+            android:id="@+id/cb_include_child_studios"
+            style="@style/SettingsCheck"
+            android:text="@string/include_child_studios" />
+
+        <CheckBox
+            android:id="@+id/cb_use_gallery_metadata"
+            style="@style/SettingsCheck"
+            android:text="@string/use_gallery_metadata" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/use_gallery_metadata_help" />
+
+        <!-- ==================== Weighted pool ==================== -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_weighted_pool" />
+
+        <TextView
+            style="@style/SettingsHelp"
+            android:text="@string/weighted_pool_help" />
+
+        <TextView
+            android:id="@+id/tv_no_criteria"
+            style="@style/SettingsHelp"
+            android:layout_marginTop="12dp"
+            android:text="@string/no_criteria" />
+
+        <LinearLayout
+            android:id="@+id/ll_weighted_criteria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/btn_add_criterion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Background Color"
-            android:textColor="#FFFFFF" />
+            android:layout_marginTop="12dp"
+            android:text="@string/add_criterion" />
+
+        <!-- ==================== Appearance ==================== -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_appearance" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/background_color" />
 
         <RadioGroup
             android:id="@+id/rg_bg_color"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
             <RadioButton
                 android:id="@+id/rb_black"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Black"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/black" />
 
             <RadioButton
                 android:id="@+id/rb_grey"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Grey"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/grey" />
 
             <RadioButton
                 android:id="@+id/rb_white"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="White"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/white" />
 
             <RadioButton
                 android:id="@+id/rb_other"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Other"
-                android:textColor="#FFFFFF" />
+                style="@style/SettingsRadio"
+                android:text="@string/other" />
         </RadioGroup>
 
         <EditText
             android:id="@+id/et_custom_bg_color"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Hex color (e.g. #FF0000)"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666"
+            style="@style/SettingsInput"
+            android:layout_marginTop="8dp"
+            android:hint="@string/hex_color_hint"
+            android:importantForAutofill="no"
+            android:inputType="text"
             android:visibility="gone" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Included Tags"
-            android:textColor="#FFFFFF" />
+            style="@style/SettingsLabel"
+            android:text="@string/splash_screen_gender" />
 
-        <EditText
-            android:id="@+id/et_included_tags"
+        <RadioGroup
+            android:id="@+id/rg_gender"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="The numeric Stash tag IDs, seperated by commas"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Excluded Tags"
-            android:textColor="#FFFFFF" />
-
-        <EditText
-            android:id="@+id/et_excluded_tags"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="The numeric Stash tag IDs, seperated by commas"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Included Studio IDs"
-            android:textColor="#FFFFFF" />
-
-        <EditText
-            android:id="@+id/et_included_studios"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="The numeric Stash studio IDs, seperated by commas"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
-
-        <CheckBox
-            android:id="@+id/cb_include_child_studios"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Include Child Studios"
-            android:textColor="#FFFFFF"
-            android:checked="true" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Images to Retrieve"
-            android:textColor="#FFFFFF" />
+            <RadioButton
+                android:id="@+id/rb_female"
+                style="@style/SettingsRadio"
+                android:text="@string/female" />
 
-        <EditText
-            android:id="@+id/et_retrieve_count"
+            <RadioButton
+                android:id="@+id/rb_male"
+                style="@style/SettingsRadio"
+                android:text="@string/male" />
+        </RadioGroup>
+
+        <!-- ==================== Actions ==================== -->
+        <!--
+          Save sits first on purpose: a D-pad walking down the form lands on the leftmost button,
+          and on a remote that should be the action you came here for, not Cancel.
+        -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Default: 250"
-            android:inputType="number"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Images to Display at Once"
-            android:textColor="#FFFFFF" />
-
-        <EditText
-            android:id="@+id/et_display_count"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Default: 4"
-            android:inputType="number"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Refresh Delay (seconds)"
-            android:textColor="#FFFFFF" />
-
-        <EditText
-            android:id="@+id/et_refresh_delay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Default: 30"
-            android:inputType="number"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Delay Variance (%)"
-            android:textColor="#FFFFFF" />
-
-        <EditText
-            android:id="@+id/et_delay_variance"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Default: 20"
-            android:inputType="number"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#666666" />
-
-        <Button
-            android:id="@+id/btn_save"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="32dp"
             android:layout_marginTop="32dp"
-            android:text="Save Settings" />
+            android:orientation="horizontal"
+            tools:ignore="ButtonOrder,ButtonStyle">
+
+            <Button
+                android:id="@+id/btn_save"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/save_settings" />
+
+            <Button
+                android:id="@+id/btn_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/cancel" />
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

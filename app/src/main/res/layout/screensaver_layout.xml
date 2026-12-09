@@ -1,43 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  The image slots are created at runtime: how many there are depends on the layout plan, so the
+  container starts empty and the splash sits on top until the first collage is ready.
+-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/screensaver_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000">
 
-    <ImageView
-        android:id="@+id/image1"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:scaleType="centerCrop"
-        android:background="#111111"
-        android:alpha="0" />
-
-    <ImageView
-        android:id="@+id/image2"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:scaleType="centerCrop"
-        android:background="#111111"
-        android:alpha="0" />
-
-    <ImageView
-        android:id="@+id/image3"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:scaleType="centerCrop"
-        android:background="#111111"
-        android:alpha="0" />
-
-    <ImageView
-        android:id="@+id/image4"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:scaleType="centerCrop"
-        android:background="#111111"
-        android:alpha="0" />
-
-    <!-- Splash Screen Layer (Top Layer) -->
     <FrameLayout
         android:id="@+id/splash_container"
         android:layout_width="match_parent"
@@ -49,8 +20,9 @@
             android:id="@+id/splash_background"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:alpha="0.5" />
+            android:alpha="0.5"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -68,14 +40,15 @@
                 android:id="@+id/tv_loading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Loading images, please wait"
-                android:textColor="#FFFFFF"
-                android:textSize="28sp"
-                android:textStyle="bold"
+                android:gravity="center"
                 android:shadowColor="#000000"
                 android:shadowDx="2"
                 android:shadowDy="2"
-                android:shadowRadius="4" />
+                android:shadowRadius="4"
+                android:text="@string/status_loading"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </FrameLayout>
 
